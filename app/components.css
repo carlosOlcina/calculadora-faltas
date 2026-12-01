@@ -7,7 +7,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--space-8) var(--viewport-gutter);
+  padding-block: calc(var(--space-8) + env(safe-area-inset-top, 0px))
+    calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
+  padding-inline: calc(var(--viewport-gutter) + env(safe-area-inset-left, 0px))
+    calc(var(--viewport-gutter) + env(safe-area-inset-right, 0px));
   background-color: var(--surface-canvas);
   color: var(--ink-primary);
 }
@@ -445,13 +448,16 @@
 
 .cf-topbar {
   width: 100%;
+  padding-top: env(safe-area-inset-top, 0px);
   background-color: var(--surface-card);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .cf-topbar-inner {
   width: 100%;
-  padding: var(--space-3) var(--viewport-gutter-lg);
+  padding-block: var(--space-3);
+  padding-inline: calc(var(--viewport-gutter-lg) + env(safe-area-inset-left, 0px))
+    calc(var(--viewport-gutter-lg) + env(safe-area-inset-right, 0px));
   display: flex;
   align-items: safe center;
   justify-content: space-between;
@@ -481,7 +487,10 @@
 .cf-workspace-body {
   width: 100%;
   flex: 1;
-  padding: var(--space-6) var(--viewport-gutter-lg);
+  padding-block: var(--space-6)
+    calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+  padding-inline: calc(var(--viewport-gutter-lg) + env(safe-area-inset-left, 0px))
+    calc(var(--viewport-gutter-lg) + env(safe-area-inset-right, 0px));
   display: flex;
   flex-direction: column;
   gap: var(--space-6);

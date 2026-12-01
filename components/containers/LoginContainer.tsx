@@ -3,6 +3,12 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { LoginForm } from '@/components/ui/organisms';
+import { apiFetch } from '@/lib/utils/api-client';
+import { isMobileAppTarget } from '@/lib/utils/app-target';
+import {
+  extractAuthSessionPayload,
+  setStoredAuthSession,
+} from '@/lib/utils/auth-storage';
 import {
   buildValidationSummary,
   readApiErrorMessage,
@@ -92,9 +98,11 @@ export function LoginContainer() {
     setLiveMessage('');
 
     try {
-      const response = await fetch('/api/users/log-in', {
+      const mobile = isMobileAppTarget();
+      const response = await apiFetch('/api/users/log-in', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: mobile ? 'omit' : 'same-origin',
         body: JSON.stringify({ name: name.trim(), password }),
       });
 
@@ -105,6 +113,19 @@ export function LoginContainer() {
         setServerError(message);
         setPending(false);
         return;
+      }
+
+      if (mobile) {
+        const payload: unknown = await response.json();
+        const session = extractAuthSessionPayload(payload);
+        if (!session) {
+          setServerError(
+            'La respuesta del servidor no incluyó la sesión móvil esperada.',
+          );
+          setPending(false);
+          return;
+        }
+        await setStoredAuthSession(session);
       }
 
       router.replace('/');

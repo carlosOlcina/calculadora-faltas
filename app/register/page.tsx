@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
-import { RegisterContainer } from '@/components/containers';
+import { MobileRegisterGate, RegisterContainer } from '@/components/containers';
 import { AuthCardSkeleton, AuthModeSwitcher } from '@/components/ui/molecules';
 import { AuthPageTemplate } from '@/components/ui/templates';
 import { courseDal } from '@/lib/server/dal';
 import { getSessionUser } from '@/lib/server/session';
+
+const IS_MOBILE_TARGET = process.env.NEXT_PUBLIC_APP_TARGET === 'mobile';
 
 export const metadata: Metadata = {
   title: 'Crear cuenta',
@@ -41,9 +43,8 @@ export default function RegisterPage() {
       topSlot={<AuthModeSwitcher activeMode="register" />}
     >
       <Suspense fallback={<AuthCardSkeleton fieldCount={3} />}>
-        <RegisterGate />
+        {IS_MOBILE_TARGET ? <MobileRegisterGate /> : <RegisterGate />}
       </Suspense>
     </AuthPageTemplate>
   );
 }
-

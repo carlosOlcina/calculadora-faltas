@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
-import { LoginContainer } from '@/components/containers';
+import { LoginContainer, MobileLoginGate } from '@/components/containers';
 import { AuthCardSkeleton, AuthModeSwitcher } from '@/components/ui/molecules';
 import { AuthPageTemplate } from '@/components/ui/templates';
 import { getSessionUser } from '@/lib/server/session';
+
+const IS_MOBILE_TARGET = process.env.NEXT_PUBLIC_APP_TARGET === 'mobile';
 
 export const metadata: Metadata = {
   title: 'Iniciar sesión',
@@ -28,9 +30,8 @@ export default function LoginPage() {
       topSlot={<AuthModeSwitcher activeMode="login" />}
     >
       <Suspense fallback={<AuthCardSkeleton fieldCount={2} />}>
-        <LoginGate />
+        {IS_MOBILE_TARGET ? <MobileLoginGate /> : <LoginGate />}
       </Suspense>
     </AuthPageTemplate>
   );
 }
-

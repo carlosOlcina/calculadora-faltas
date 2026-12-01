@@ -8,6 +8,7 @@ import {
   type MouseEvent,
   type Ref,
 } from 'react';
+import { getSubjectDetailHref } from '@/lib/utils/app-target';
 import { Badge, Icon, IconButton, Text } from '../atoms';
 import type { ContextMenuPointEvent } from './contextMenuDom';
 import {
@@ -99,7 +100,7 @@ export function SubjectMenuItem({
           ) : null}
           <Text as="span" variant="strong" className="cf-subject-name">
             <Link
-              href={`/subjects/${subject.id}`}
+              href={getSubjectDetailHref(subject.id)}
               className="cf-subject-card-link"
             >
               {subject.name}

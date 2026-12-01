@@ -7,7 +7,8 @@ import {
   SessionOverviewCard,
   type PendingAbsenceState,
 } from '@/components/ui/organisms';
-import { fetchWithAuth } from '@/lib/utils/auth-fetch';
+import { fetchWithAuth, logoutSession } from '@/lib/utils/auth-fetch';
+import { getSubjectDetailHref } from '@/lib/utils/app-target';
 import {
   applySubjectIndices,
   computeDropReorderPlan,
@@ -253,7 +254,7 @@ export function SessionOverviewContainer({
   });
 
   const handleViewDetails = (subjectId: string) => {
-    router.push(`/subjects/${subjectId}`);
+    router.push(getSubjectDetailHref(subjectId));
   };
 
   const handleAddAbsence = async (
@@ -549,9 +550,7 @@ export function SessionOverviewContainer({
     setErrorMessage(null);
 
     try {
-      const response = await fetch('/api/users/log-out', {
-        method: 'POST',
-      });
+      const response = await logoutSession();
 
       if (!response.ok) {
         setErrorMessage('No se pudo cerrar la sesión. Inténtalo de nuevo.');

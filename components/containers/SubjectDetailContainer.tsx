@@ -10,7 +10,7 @@ import {
   SubjectDetailView,
   type SubjectDetailInfo,
 } from '@/components/ui/organisms';
-import { fetchWithAuth } from '@/lib/utils/auth-fetch';
+import { fetchWithAuth, logoutSession } from '@/lib/utils/auth-fetch';
 import { readApiErrorMessage } from './authValidation';
 
 interface SubjectDetailApiRecord {
@@ -495,9 +495,7 @@ export function SubjectDetailContainer({
     setErrorMessage(null);
 
     try {
-      const response = await fetch('/api/users/log-out', {
-        method: 'POST',
-      });
+      const response = await logoutSession();
 
       if (!response.ok) {
         setErrorMessage('No se pudo cerrar la sesión. Inténtalo de nuevo.');

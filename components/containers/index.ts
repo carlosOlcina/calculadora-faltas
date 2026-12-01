@@ -4,6 +4,12 @@ export {
   type SessionOverviewContainerProps,
 } from './LogoutContainer';
 export {
+  MobileLoginGate,
+  MobileRegisterGate,
+  MobileSessionGate,
+  MobileSubjectDetailGate,
+} from './MobileGates';
+export {
   RegisterContainer,
   type RegisterContainerProps,
 } from './RegisterContainer';

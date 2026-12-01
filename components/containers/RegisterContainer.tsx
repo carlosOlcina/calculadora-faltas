@@ -4,6 +4,12 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'r
 import { useRouter } from 'next/navigation';
 import type { CourseOption } from '@/components/ui/molecules';
 import { RegisterForm } from '@/components/ui/organisms';
+import { apiFetch } from '@/lib/utils/api-client';
+import { isMobileAppTarget } from '@/lib/utils/app-target';
+import {
+  extractAuthSessionPayload,
+  setStoredAuthSession,
+} from '@/lib/utils/auth-storage';
 import {
   buildValidationSummary,
   readApiErrorMessage,
@@ -123,9 +129,11 @@ export function RegisterContainer({ courses }: RegisterContainerProps) {
     const trimmedName = name.trim();
 
     try {
-      const signUpResponse = await fetch('/api/user/sign-up', {
+      const mobile = isMobileAppTarget();
+      const signUpResponse = await apiFetch('/api/user/sign-up', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: mobile ? 'omit' : 'same-origin',
         body: JSON.stringify({
           name: trimmedName,
           password,
@@ -152,9 +160,10 @@ export function RegisterContainer({ courses }: RegisterContainerProps) {
         return;
       }
 
-      const loginResponse = await fetch('/api/users/log-in', {
+      const loginResponse = await apiFetch('/api/users/log-in', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: mobile ? 'omit' : 'same-origin',
         body: JSON.stringify({ name: trimmedName, password }),
       });
 
@@ -164,6 +173,19 @@ export function RegisterContainer({ courses }: RegisterContainerProps) {
         setServerError(fallbackMessage);
         setPending(false);
         return;
+      }
+
+      if (mobile) {
+        const payload: unknown = await loginResponse.json();
+        const session = extractAuthSessionPayload(payload);
+        if (!session) {
+          setServerError(
+            'Cuenta creada, pero no pudimos guardar la sesión móvil. Accede desde Iniciar sesión.',
+          );
+          setPending(false);
+          return;
+        }
+        await setStoredAuthSession(session);
       }
 
       router.replace('/');
