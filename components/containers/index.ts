@@ -17,4 +17,13 @@ export {
   SubjectDetailContainer,
   type SubjectDetailContainerProps,
 } from './SubjectDetailContainer';
+export {
+  useGlobalRankingConnection,
+  useMyRankConnection,
+  useRanksConnection,
+  useRankSystemConnection,
+  type RankResourceState,
+  type RankSystemSnapshot,
+  type UseRankConnectionOptions,
+} from './useRankConnection';
 
