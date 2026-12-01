@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Calculadora de Faltas",
   "version": "0.1.0",
-  "identifier": "com.calculadorafaltas.app",
+  "identifier": "dev.carlosolcina.nofaltes",
   "build": {
     "frontendDist": "../out",
     "devUrl": "http://localhost:3000",

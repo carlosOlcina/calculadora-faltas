@@ -1,4 +1,4 @@
-package com.calculadorafaltas.app
+package dev.carlosolcina.nofaltes
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
