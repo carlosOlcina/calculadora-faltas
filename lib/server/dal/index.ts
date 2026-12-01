@@ -17,6 +17,16 @@ export {
   type UpdateCourseInput,
 } from './course.dal';
 export {
+  RankDAL,
+  rankDal,
+  type RankDTO,
+  type RankTierDTO,
+  type UserRankStatusDTO,
+  type GlobalRankingEntryDTO,
+  type CreateRankInput,
+  type UpdateRankInput,
+} from './rank.dal';
+export {
   SubjectDAL,
   subjectDal,
   type SubjectDTO,
