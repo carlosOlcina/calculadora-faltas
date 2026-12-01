@@ -1,20 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { ServerError, UnauthorizedError, jwtTokenDal } from '@/lib/server/dal';
 import {
   ACCESS_TOKEN_COOKIE_NAME,
   ACCESS_TOKEN_MAX_AGE_SECONDS,
-  REFRESH_TOKEN_COOKIE_NAME,
   REFRESH_TOKEN_MAX_AGE_SECONDS,
 } from '@/lib/const/auth';
-import {
-  signAccessToken,
-  verifyAuthToken,
-} from '@/lib/server/jwt';
-import { getCookieValue } from '@/lib/utils/cookies';
+import { extractRefreshToken } from '@/lib/server/auth';
+import { ServerError, UnauthorizedError, jwtTokenDal } from '@/lib/server/dal';
+import { signAccessToken, verifyAuthToken } from '@/lib/server/jwt';
 
 export async function POST(request: NextRequest) {
   try {
-    const refreshToken = getCookieValue(request, REFRESH_TOKEN_COOKIE_NAME);
+    const refreshToken = await extractRefreshToken(request);
     if (!refreshToken) {
       return NextResponse.json(
         { error: 'Falta el refresh token', code: 'UNAUTHORIZED' },
@@ -24,7 +20,7 @@ export async function POST(request: NextRequest) {
 
     let payload;
     try {
-      payload = await verifyAuthToken(refreshToken);
+      payload = await verifyAuthToken(refreshToken, 'refresh');
     } catch (error) {
       if (error instanceof UnauthorizedError) {
         return NextResponse.json(
@@ -59,7 +55,10 @@ export async function POST(request: NextRequest) {
       courseId: payload.courseId,
     });
 
-    const response = NextResponse.json({ ok: true }, { status: 200 });
+    const response = NextResponse.json(
+      { ok: true, accessToken },
+      { status: 200 },
+    );
     response.cookies.set(ACCESS_TOKEN_COOKIE_NAME, accessToken, {
       httpOnly: true,
       sameSite: 'lax',
@@ -84,4 +83,3 @@ export async function POST(request: NextRequest) {
     );
   }
 }
-

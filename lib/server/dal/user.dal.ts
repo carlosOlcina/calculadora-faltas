@@ -110,6 +110,7 @@ export class UserDAL extends BaseDAL {
     name: string;
     courseId: string;
     passwordHash: string;
+    course: CourseDTO;
   } | null> {
     const normalizedName = this.validate(userSchemas.name, name);
 
@@ -121,6 +122,13 @@ export class UserDAL extends BaseDAL {
           name: true,
           courseId: true,
           passwordHash: true,
+          course: {
+            select: {
+              id: true,
+              name: true,
+              totalHours: true,
+            },
+          },
         },
       }),
     );

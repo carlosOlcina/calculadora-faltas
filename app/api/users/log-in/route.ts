@@ -67,7 +67,19 @@ export async function POST(request: Request) {
     await jwtTokenDal.create(user.id, refreshToken);
 
     const isProduction = process.env.NODE_ENV === 'production';
-    const response = NextResponse.json({ refreshToken }, { status: 200 });
+    const response = NextResponse.json(
+      {
+        accessToken,
+        refreshToken,
+        user: {
+          id: user.id,
+          name: user.name,
+          courseId: user.courseId,
+          course: user.course,
+        },
+      },
+      { status: 200 },
+    );
 
     response.cookies.set(ACCESS_TOKEN_COOKIE_NAME, accessToken, {
       httpOnly: true,

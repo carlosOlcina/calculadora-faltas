@@ -1,4 +1,5 @@
 import 'server-only';
+import { unstable_rethrow } from 'next/navigation';
 import { type NextRequest, NextResponse } from 'next/server';
 import { type ProtectedRouteHandler, requireAuth } from './auth';
 import { ServerError, ValidationError } from './errors';
@@ -29,6 +30,8 @@ export function handleRouteError(
   error: unknown,
   contextLabel: string,
 ): NextResponse {
+  unstable_rethrow(error);
+
   if (error instanceof ServerError) {
     return NextResponse.json(
       { error: error.message, code: error.code },

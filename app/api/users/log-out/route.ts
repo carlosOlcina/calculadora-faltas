@@ -1,16 +1,15 @@
-import { cookies } from 'next/headers';
-import { NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import {
   ACCESS_TOKEN_COOKIE_NAME,
   REFRESH_TOKEN_COOKIE_NAME,
 } from '@/lib/const/auth';
+import { extractRefreshToken } from '@/lib/server/auth';
 import { handleRouteError } from '@/lib/server/route-helpers';
 import { revokeRefreshToken } from '@/lib/server/session';
 
-export async function POST() {
+export async function POST(request: NextRequest) {
   try {
-    const cookieStore = await cookies();
-    const refreshToken = cookieStore.get(REFRESH_TOKEN_COOKIE_NAME)?.value;
+    const refreshToken = await extractRefreshToken(request);
 
     if (refreshToken) {
       await revokeRefreshToken(refreshToken);

@@ -26,6 +26,9 @@ export const userSchemas = {
     name,
     password: passwordSchema,
   }),
+  refreshTokenBody: z.object({
+    refreshToken: requiredTextSchema('El refresh token').optional(),
+  }),
   update: updateObjectSchema({
     name: name.optional(),
     password: passwordSchema.optional(),
