@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-mobile/
 /out/
 
 # production
@@ -23,6 +24,14 @@
 # misc
 .DS_Store
 *.pem
+
+# mobile binaries and signing keys
+*.apk
+*.aab
+*.ipa
+*.jks
+*.keystore
+*.mobileprovision
 
 # debug
 npm-debug.log*
@@ -33,6 +42,10 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
+!.env.mobile.example
+
+# tauri mobile build stash
+/.tauri-export-stash/
 
 # generated prisma client
 /generated/
