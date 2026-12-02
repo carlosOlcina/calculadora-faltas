@@ -5,10 +5,15 @@ export {
 } from './LogoutContainer';
 export {
   MobileLoginGate,
+  MobileRankingGate,
   MobileRegisterGate,
   MobileSessionGate,
   MobileSubjectDetailGate,
 } from './MobileGates';
+export {
+  RankingContainer,
+  type RankingContainerProps,
+} from './RankingContainer';
 export {
   RegisterContainer,
   type RegisterContainerProps,

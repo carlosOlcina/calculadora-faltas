@@ -18,6 +18,7 @@ import {
 } from '@/lib/utils/auth-storage';
 import { LoginContainer } from './LoginContainer';
 import { SessionOverviewContainer } from './LogoutContainer';
+import { RankingContainer } from './RankingContainer';
 import { RegisterContainer } from './RegisterContainer';
 import { SubjectDetailContainer } from './SubjectDetailContainer';
 
@@ -440,4 +441,36 @@ export function MobileSubjectDetailGate() {
       courseName={user.course.name}
     />
   );
+}
+
+export function MobileRankingGate() {
+  const router = useRouter();
+  const [retryNonce, setRetryNonce] = useState(0);
+  const { user, error } = useMobileSessionUser(retryNonce);
+
+  const handleResetSession = async () => {
+    try {
+      await logoutSession();
+    } catch {
+      await clearStoredAuthSession();
+    }
+    router.replace('/login');
+  };
+
+  if (!user && error) {
+    return (
+      <MobileWorkspaceErrorState
+        message={error}
+        backHref="/"
+        onRetry={() => setRetryNonce((prev) => prev + 1)}
+        onLogout={() => void handleResetSession()}
+      />
+    );
+  }
+
+  if (!user) {
+    return <AuthCardSkeleton variant="ranking" />;
+  }
+
+  return <RankingContainer userName={user.name} />;
 }

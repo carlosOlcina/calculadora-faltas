@@ -14,9 +14,9 @@ import {
 import {
   AbsenceFilterBar,
   AbsenceListItem,
-  BrandHeader,
   QuickAbsenceControl,
   SubjectStatsPanel,
+  WorkspaceTopbar,
   type AbsenceFilterValue,
   type AbsenceItemData,
   type QuickAbsenceHours,
@@ -121,28 +121,12 @@ export function SubjectDetailView({
 
   return (
     <>
-      <div className="cf-topbar">
-        <div className="cf-topbar-inner">
-          <BrandHeader />
-          <div className="cf-topbar-meta">
-            <div className="cf-topbar-user">
-              <Text as="span" variant="strong">
-                {userName}
-              </Text>
-            </div>
-            <Button
-              type="button"
-              variant="secondary"
-              size="compact"
-              disabled={pendingLogout}
-              onClick={onLogout}
-            >
-              <Icon name={pendingLogout ? 'spinner' : 'log-out'} />
-              {pendingLogout ? 'Cerrando sesión…' : 'Cerrar sesión'}
-            </Button>
-          </div>
-        </div>
-      </div>
+      <WorkspaceTopbar
+        userName={userName}
+        activeSection="none"
+        pendingLogout={pendingLogout}
+        onLogout={onLogout}
+      />
 
       <div className="cf-workspace-body">
         <LiveAnnouncer message={liveMessage} />
