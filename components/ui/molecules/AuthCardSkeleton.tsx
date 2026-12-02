@@ -1,12 +1,36 @@
 export interface AuthCardSkeletonProps {
   fieldCount?: 2 | 3;
-  variant?: 'auth' | 'workspace';
+  variant?: 'auth' | 'workspace' | 'ranking';
 }
 
 export function AuthCardSkeleton({
   fieldCount = 2,
   variant = 'auth',
 }: AuthCardSkeletonProps) {
+  if (variant === 'ranking') {
+    return (
+      <div
+        className="cf-skeleton-workspace"
+        role="status"
+        aria-busy="true"
+        aria-label="Cargando ranking global"
+      >
+        <div className="cf-skeleton-topbar">
+          <div className="cf-skeleton-pill" />
+          <div className="cf-skeleton-pill" />
+        </div>
+        <div className="cf-workspace-body">
+          <div className="cf-skeleton-duel">
+            <div className="cf-skeleton-panel" />
+            <div className="cf-skeleton-panel" />
+          </div>
+          <div className="cf-skeleton-block" />
+          <div className="cf-skeleton-table" />
+        </div>
+      </div>
+    );
+  }
+
   if (variant === 'workspace') {
     return (
       <div
