@@ -18,19 +18,19 @@ import {
   sortableKeyboardCoordinates,
 } from '@dnd-kit/sortable';
 import { useId, useState } from 'react';
+import type { UserRankSummary } from '@/lib/interfaces/rank';
 import {
   Badge,
-  Button,
   Heading,
-  Icon,
   LiveAnnouncer,
   StatusBanner,
   Text,
 } from '../atoms';
 import {
-  BrandHeader,
+  RankSummaryCard,
   SessionDetailRow,
   SortableSubjectMenuItem,
+  WorkspaceTopbar,
   type QuickAbsenceHours,
   type SubjectSummaryItem,
 } from '../molecules';
@@ -46,12 +46,16 @@ export interface SessionOverviewCardProps {
   courseTotalHours: number;
   subjects: SubjectSummaryItem[];
   loadingSubjects: boolean;
+  myRank: UserRankSummary | null;
+  loadingRank: boolean;
+  rankError: string | null;
   pendingAbsence: PendingAbsenceState | null;
   pendingConvalidationId: string | null;
   pendingReorderId: string | null;
   errorMessage: string | null;
   liveMessage: string;
   pendingLogout: boolean;
+  onRetryRank: () => void;
   onViewDetails: (subjectId: string) => void;
   onAddAbsence: (subjectId: string, hours: QuickAbsenceHours) => void;
   onToggleConvalidate: (subjectId: string, nextConvalidated: boolean) => void;
@@ -70,12 +74,16 @@ export function SessionOverviewCard({
   courseTotalHours,
   subjects,
   loadingSubjects,
+  myRank,
+  loadingRank,
+  rankError,
   pendingAbsence,
   pendingConvalidationId,
   pendingReorderId,
   errorMessage,
   liveMessage,
   pendingLogout,
+  onRetryRank,
   onViewDetails,
   onAddAbsence,
   onToggleConvalidate,
@@ -188,26 +196,13 @@ export function SessionOverviewCard({
 
   return (
     <>
-      <div className="cf-topbar">
-        <div className="cf-topbar-inner">
-          <BrandHeader />
-          <div className="cf-topbar-meta">
-            <div className="cf-topbar-user">
-              <Heading level={1}>{userName}</Heading>
-            </div>
-            <Button
-              type="button"
-              variant="secondary"
-              size="compact"
-              disabled={pendingLogout}
-              onClick={onLogout}
-            >
-              <Icon name={pendingLogout ? 'spinner' : 'log-out'} />
-              {pendingLogout ? 'Cerrando sesión…' : 'Cerrar sesión'}
-            </Button>
-          </div>
-        </div>
-      </div>
+      <WorkspaceTopbar
+        userName={userName}
+        activeSection="subjects"
+        userHeadingLevel={1}
+        pendingLogout={pendingLogout}
+        onLogout={onLogout}
+      />
 
       <div className="cf-workspace-body">
         <LiveAnnouncer message={liveMessage} />
@@ -246,6 +241,13 @@ export function SessionOverviewCard({
             mono
           />
         </div>
+
+        <RankSummaryCard
+          myRank={myRank}
+          loading={loadingRank}
+          error={rankError}
+          onRetry={onRetryRank}
+        />
 
         <div
           className="cf-subjects-section"

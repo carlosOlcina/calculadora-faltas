@@ -103,3 +103,11 @@ model SubjectIndex {
   @@map("subject_indices")
 }
 
+model Rank {
+  id                   String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                 String  @unique @map("nombre")
+  minAbsencePercentage Decimal @unique @map("porcentaje_ausencia") @db.Decimal(5, 2)
+
+  @@map("rangos")
+}
+

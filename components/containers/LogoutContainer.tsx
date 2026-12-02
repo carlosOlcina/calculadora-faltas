@@ -16,6 +16,7 @@ import {
   type SubjectIndexMapItem,
 } from '@/lib/utils/subject-order';
 import { readApiErrorMessage } from './authValidation';
+import { useMyRankConnection } from './useRankConnection';
 
 interface SubjectRecord {
   id: string;
@@ -96,6 +97,12 @@ export function SessionOverviewContainer({
   courseTotalHours,
 }: SessionOverviewContainerProps) {
   const router = useRouter();
+  const {
+    data: myRank,
+    loading: loadingRank,
+    error: rankError,
+    reload: reloadRank,
+  } = useMyRankConnection();
   const [subjects, setSubjects] = useState<NormalizedSubjectRecord[]>([]);
   const [absences, setAbsences] = useState<AbsenceRecord[]>([]);
   const [loadingSubjects, setLoadingSubjects] = useState(true);
@@ -317,6 +324,7 @@ export function SessionOverviewContainer({
       }
 
       setAbsences((prev) => [createdAbsence, ...prev]);
+      reloadRank();
 
       const subjectName =
         subjects.find((item) => item.id === subjectId)?.name ?? 'la asignatura';
@@ -392,6 +400,7 @@ export function SessionOverviewContainer({
             : item,
         ),
       );
+      reloadRank();
 
       const subjectName =
         subjects.find((item) => item.id === subjectId)?.name ?? 'la asignatura';
@@ -573,12 +582,16 @@ export function SessionOverviewContainer({
       courseTotalHours={courseTotalHours}
       subjects={subjectSummaries}
       loadingSubjects={loadingSubjects}
+      myRank={myRank}
+      loadingRank={loadingRank}
+      rankError={rankError}
       pendingAbsence={pendingAbsence}
       pendingConvalidationId={pendingConvalidationId}
       pendingReorderId={pendingReorderId}
       errorMessage={errorMessage}
       liveMessage={liveMessage}
       pendingLogout={pendingLogout}
+      onRetryRank={reloadRank}
       onViewDetails={handleViewDetails}
       onAddAbsence={handleAddAbsence}
       onToggleConvalidate={handleToggleConvalidate}

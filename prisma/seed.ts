@@ -47,6 +47,17 @@ const INITIAL_COURSES = [
   },
 ] as const;
 
+const INITIAL_RANKS = [
+  { name: 'Asistente Ejemplar', minAbsencePercentage: '0.00' },
+  { name: 'Faltón Principiante', minAbsencePercentage: '2.00' },
+  { name: 'Escapista Ocasional', minAbsencePercentage: '5.00' },
+  { name: 'Veterano del Pasillo', minAbsencePercentage: '10.00' },
+  { name: 'Maestro del Límite', minAbsencePercentage: '15.00' },
+  { name: 'Fantasma del Aula', minAbsencePercentage: '25.00' },
+  { name: 'Leyenda de las Faltas', minAbsencePercentage: '40.00' },
+  { name: 'Entidad Mitológica', minAbsencePercentage: '60.00' },
+] as const;
+
 async function main(): Promise<void> {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
@@ -68,14 +79,27 @@ async function main(): Promise<void> {
       });
     }
 
-    console.log(`Seed completado: ${INITIAL_COURSES.length} cursos sincronizados.`);
+    for (const rank of INITIAL_RANKS) {
+      await prisma.rank.upsert({
+        where: { name: rank.name },
+        update: { minAbsencePercentage: rank.minAbsencePercentage },
+        create: {
+          name: rank.name,
+          minAbsencePercentage: rank.minAbsencePercentage,
+        },
+      });
+    }
+
+    console.log(
+      `Seed completado: ${INITIAL_COURSES.length} cursos y ${INITIAL_RANKS.length} rangos sincronizados.`,
+    );
   } finally {
     await prisma.$disconnect();
   }
 }
 
 main().catch((error: unknown) => {
-  console.error('Error ejecutando el seed de cursos:', error);
+  console.error('Error ejecutando el seed inicial:', error);
   process.exitCode = 1;
 });
 
